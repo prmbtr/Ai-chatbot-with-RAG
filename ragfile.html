@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot with Gemini + FAISS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f8f9fa;
+        }
+        h2 { color: #333; }
+        form { margin-bottom: 20px; }
+        input[type="text"] {
+            width: 400px;
+            padding: 8px;
+            font-size: 14px;
+        }
+        button {
+            padding: 8px 12px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .chat-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            max-width: 600px;
+        }
+        .user { font-weight: bold; color: #007bff; }
+        .bot { font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+    <h2>Chatbot with Gemini + FAISS</h2>
+
+    <form action="/" method="post">
+        <input type="text" name="question" placeholder="Ask me something..." required>
+        <button type="submit">Send</button>
+    </form>
+
+    {% if question and answer %}
+    <div class="chat-box">
+        <p class="user">You: {{ question }}</p>
+        <p class="bot">Bot: {{ answer }}</p>
+    </div>
+    {% endif %}
+
+    {% if history %}
+    <h3>Conversation History</h3>
+    <div class="chat-box">
+        {% for entry in history %}
+            <p>{{ entry }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+</body>
+</html>
